@@ -3,153 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KIDJ PROJECT — Игровой портал CS2 | Серверы, Способности, Привилегии</title>
+  <title>KIDJ PROJECT — Игровой портал CS2 | Серверы, Способности, Админка</title>
   <style>
-    :root {
-      --bg-body: #0d1017;
-      --bg-sidebar: #121620;
-      --bg-topbar: #141924;
-      --bg-card: #171c28;
-      --border: #232a3b;
-      --blue: #3b82f6;
-      --gold: #f59e0b;
-      --green: #22c55e;
-      --text: #f3f4f6;
-      --muted: #8b95a5;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, sans-serif; }
-    body { background: var(--bg-body); color: var(--text); display: flex; min-height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #0d1017; color: #f3f4f6; min-height: 100vh; }
 
-    /* ЛЕВОЕ БОКОВОЕ МЕНЮ КАК У CYBERSHOKE */
     .sidebar {
-      width: 245px;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      padding: 18px 14px;
-      position: fixed;
-      top: 0; bottom: 0; left: 0;
-      z-index: 50;
+      width: 240px; background: #121620; border-right: 1px solid #232a3b;
+      position: fixed; top: 0; bottom: 0; left: 0; padding: 18px 14px;
+      display: flex; flex-direction: column; z-index: 50;
     }
-    .brand {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 10px 20px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
-    }
-    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
-    .brand-title span { color: var(--blue); }
-    .online-pill {
-      background: rgba(59, 130, 246, 0.15); color: #60a5fa;
-      font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
-    }
+    .brand { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #232a3b; margin-bottom: 16px; }
+    .brand-title { font-size: 20px; font-weight: 900; }
+    .brand-title span { color: #3b82f6; }
+    .online-pill { background: rgba(59,130,246,0.18); color: #60a5fa; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+
     .menu-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .menu-item {
-      display: flex; align-items: center; gap: 12px;
-      background: transparent; border: none; color: var(--muted);
-      padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      cursor: pointer; text-align: left; transition: 0.15s;
+      background: transparent; border: none; color: #9ca3af; padding: 12px 14px;
+      border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
     }
-    .menu-item:hover { background: rgba(255,255,255,0.04); color: #fff; }
-    .menu-item.active { background: #1e2536; color: #fff; border-left: 3px solid var(--blue); }
-    .menu-item.gold {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.04));
-      color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); margin: 6px 0;
-    }
-    .menu-item.gold:hover { background: rgba(245, 158, 11, 0.25); }
+    .menu-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .menu-item.active { background: #1e2536; color: #fff; border-left: 3px solid #3b82f6; }
+    .menu-item.gold { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
 
-    .sidebar-footer {
-      border-top: 1px solid var(--border); padding-top: 14px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .tg-side-btn {
-      display: block; text-align: center; background: #229ED9; color: #fff;
-      text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px;
-    }
+    .tg-btn { display: block; text-align: center; background: #229ED9; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; }
 
-    /* ОСНОВНАЯ ЧАСТЬ СПРАВА */
-    .main-wrap { margin-left: 245px; flex: 1; display: flex; flex-direction: column; }
+    .main-wrap { margin-left: 240px; width: calc(100% - 240px); min-height: 100vh; }
     .topbar {
-      height: 64px; background: var(--bg-topbar); border-bottom: 1px solid var(--border);
-      padding: 0 26px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 40;
+      height: 64px; background: #141924; border-bottom: 1px solid #232a3b;
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
     }
-    .top-left { display: flex; align-items: center; gap: 12px; }
-    .cs2-badge { background: #1f2738; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 13px; }
-    .green-tag { background: rgba(34, 197, 94, 0.15); color: var(--green); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
-    .steam-btn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-      border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700;
-      font-size: 13px; cursor: pointer; text-decoration: none;
-    }
+    .cs2-tag { background: #1f2738; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 13px; }
+    .play-top { background: #2563eb; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; }
 
-    .content { padding: 26px; max-width: 1300px; }
+    .content { padding: 26px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-
-    /* КАРТОЧКИ РЕЖИМОВ КАК У CYBERSHOKE */
-    .modes-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px; margin-top: 18px;
-    }
+    .modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
     .mode-card {
-      height: 290px; border-radius: 14px; overflow: hidden; position: relative;
-      border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s, border-color 0.2s;
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 18px;
-      text-align: center;
+      height: 270px; border-radius: 14px; overflow: hidden; position: relative;
+      border: 1px solid #232a3b; cursor: pointer; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 18px; text-align: center; background: #171c28;
     }
-    .mode-card:hover { transform: translateY(-4px); border-color: var(--blue); }
-    .mode-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(11, 14, 21, 0.96) 15%, rgba(11, 14, 21, 0.25) 100%);
-      z-index: 1;
-    }
-    .mode-card-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .mode-card:hover { border-color: #3b82f6; transform: translateY(-3px); transition: 0.2s; }
+    .mode-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
     .mode-info { position: relative; z-index: 2; }
-    .mode-title { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .mode-sub { font-size: 12px; color: var(--green); font-weight: 700; }
-    .mode-btn {
-      margin-top: 10px; background: var(--blue); color: #fff; border: none;
-      padding: 8px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; width: 100%;
-    }
-    /* ОСТАЛЬНЫЕ БЛОКИ */
-    .box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
-    .search-box {
-      width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border);
-      color: #fff; padding: 11px 15px; border-radius: 9px; margin: 14px 0 20px; outline: none;
-    }
-    .skills-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .skill-card b { color: var(--blue); display: block; margin-bottom: 4px; }
+    .mode-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+    .mode-sub { font-size: 12px; color: #22c55e; font-weight: 700; margin-bottom: 10px; }
+    .mode-btn { background: #3b82f6; color: #fff; border: none; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; width: 100%; cursor: pointer; }
 
-    .admin-priv-card {
-      background: linear-gradient(145deg, #1b2232, #121722); border: 2px solid var(--gold);
-      border-radius: 16px; padding: 26px; max-width: 440px; cursor: pointer; position: relative;
-      transition: 0.2s; margin-top: 16px;
-    }
-    .admin-priv-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25); }
-    .badge-free {
-      position: absolute; top: 18px; right: 18px; background: rgba(34, 197, 94, 0.2);
-      color: var(--green); border: 1px solid var(--green); padding: 3px 10px; border-radius: 20px;
-      font-size: 11px; font-weight: 800;
-    }
+    .box { background: #171c28; border: 1px solid #232a3b; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+    .search-box { width: 100%; max-width: 400px; background: #171c28; border: 1px solid #232a3b; color: #fff; padding: 11px 14px; border-radius: 9px; margin: 14px 0 18px; outline: none; }
+    .skills-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .skill-card { background: #171c28; border: 1px solid #232a3b; border-radius: 10px; padding: 14px; }
+    .skill-card b { color: #3b82f6; display: block; margin-bottom: 4px; }
 
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-      z-index: 200; align-items: center; justify-content: center; padding: 20px;
+    .priv-card {
+      background: #171c28; border: 2px solid #f59e0b; border-radius: 16px;
+      padding: 24px; max-width: 420px; cursor: pointer; margin-top: 16px;
     }
+    .priv-card:hover { box-shadow: 0 8px 25px rgba(245,158,11,0.25); }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
     .modal.open { display: flex; }
-    .modal-inner {
-      background: #151a26; border: 1px solid var(--gold); border-radius: 16px;
-      max-width: 500px; width: 100%; padding: 26px; position: relative;
-    }
-    .close-x { position: absolute; top: 14px; right: 18px; background: none; border: none; color: #9ca3af; font-size: 24px; cursor: pointer; }
+    .modal-inner { background: #151a26; border: 1px solid #f59e0b; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; }
+    .close-x { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #9ca3af; font-size: 24px; cursor: pointer; }
+
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
-    @media (max-width: 768px) {
-      .sidebar { position: static; width: 100%; }
-      body { flex-direction: column; }
-      .main-wrap { margin-left: 0; }
-    }
+    th, td { padding: 14px; border-bottom: 1px solid #232a3b; text-align: left; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -159,7 +81,6 @@
       <div class="brand-title">KIDJ <span>PROJECT</span></div>
       <div class="online-pill" id="side-online">● 14</div>
     </div>
-
     <div class="menu-list">
       <button class="menu-item active" onclick="openTab('servers', this)">🎮 Режимы и Серверы</button>
       <button class="menu-item" onclick="openTab('skills', this)">⚡ 170+ Способностей</button>
@@ -167,29 +88,22 @@
       <button class="menu-item" onclick="openTab('donators', this)">🏆 Топ донатеры</button>
       <button class="menu-item" onclick="openTab('rules', this)">📜 Правила проекта</button>
     </div>
-
-    <div class="sidebar-footer">
-      <a href="https://t.me" target="_blank" class="tg-side-btn">Telegram: @rxnone</a>
-    </div>
+    <a href="https://t.me" target="_blank" class="tg-btn">Telegram: @rxnone</a>
   </aside>
 
   <div class="main-wrap">
     <header class="topbar">
-      <div class="top-left">
-        <span class="cs2-badge">CS2</span>
-        <span class="green-tag">● Сервер работает 24/7</span>
-      </div>
-      <a href="steam://connect/stallion-encoding.tun.ply.gg:13515" class="steam-btn">▶ ПОДКЛЮЧИТЬСЯ В CS2</a>
+      <div class="cs2-tag">CS2 • Сервер онлайн 24/7</div>
+      <a href="steam://connect/stallion-encoding.tun.ply.gg:13515" class="play-top">▶ ПОДКЛЮЧИТЬСЯ В CS2</a>
     </header>
-
     <main class="content">
       <div id="pane-servers" class="tab-pane active">
-        <h1 style="font-size: 24px; font-weight: 800;">Выберите режим игры</h1>
-        <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">IP сервера: <b style="color:#fff;">stallion-encoding.tun.ply.gg:13515</b></p>
+        <h1 style="font-size:24px;font-weight:800;">Выберите режим игры</h1>
+        <p style="color:#9ca3af;font-size:14px;margin-top:4px;">IP: <b style="color:#fff;">stallion-encoding.tun.ply.gg:13515</b></p>
 
         <div class="modes-grid">
-          <div class="mode-card" onclick="connectServer()">
-            <img class="mode-card-bg" src="https://unsplash.com" alt="Superpowers">
+          <div class="mode-card" onclick="window.location.href='steam://connect/stallion-encoding.tun.ply.gg:13515'">
+            <img src="https://unsplash.com" alt="Superpowers">
             <div class="mode-info">
               <div class="mode-title">SUPERPOWERS 170+</div>
               <div class="mode-sub">● 14 в игре • de_mirage</div>
@@ -198,7 +112,7 @@
           </div>
 
           <div class="mode-card" onclick="openTab('skills')">
-            <img class="mode-card-bg" src="https://unsplash.com" alt="Skills">
+            <img src="https://unsplash.com" alt="Skills">
             <div class="mode-info">
               <div class="mode-title">БАЗА СКИЛЛОВ</div>
               <div class="mode-sub" style="color:#60a5fa;">170+ способностей</div>
@@ -207,7 +121,7 @@
           </div>
 
           <div class="mode-card" onclick="openTab('privileges')">
-            <img class="mode-card-bg" src="https://unsplash.com" alt="Admin">
+            <img src="https://unsplash.com" alt="Admin">
             <div class="mode-info">
               <div class="mode-title">НАБОР В АДМИНЫ</div>
               <div class="mode-sub" style="color:#fbbf24;">Бесплатно • 0 ₽</div>
@@ -216,7 +130,7 @@
           </div>
 
           <div class="mode-card" onclick="copyIP()">
-            <img class="mode-card-bg" src="https://unsplash.com" alt="Skins">
+            <img src="https://unsplash.com" alt="Skins">
             <div class="mode-info">
               <div class="mode-title">БЕСПЛАТНЫЕ !WS</div>
               <div class="mode-sub">Ножи и перчатки</div>
@@ -225,40 +139,37 @@
           </div>
         </div>
       </div>
+
       <div id="pane-skills" class="tab-pane">
-        <h1 style="font-size: 24px; font-weight: 800;">Список 170+ суперспособностей</h1>
-        <p style="color: var(--muted); font-size: 14px;">Введи название для поиска (в игре полный список открывается командой <b>!skills</b>).</p>
-        <input type="text" class="search-box" id="skill-filter" onkeyup="searchSkills()" placeholder="Найти способность (рывок, ВХ, вампиризм)..." />
+        <h1 style="font-size:24px;font-weight:800;">Список 170+ суперспособностей</h1>
+        <input type="text" class="search-box" id="skill-filter" onkeyup="searchSkills()" placeholder="Поиск способности (рывок, ВХ, вампиризм)..." />
         <div class="skills-list">
-          <div class="skill-card"><b>Dash (Рывок)</b><span style="color:var(--muted);font-size:13px;">Повторный прыжок в воздухе делает рывок вперёд.</span></div>
-          <div class="skill-card"><b>Wallhack / X-Ray (ВХ)</b><span style="color:var(--muted);font-size:13px;">Подсвечивает врагов сквозь стены.</span></div>
-          <div class="skill-card"><b>Dracula (Вампиризм)</b><span style="color:var(--muted);font-size:13px;">Лечит тебя за нанесённый урон и фраги.</span></div>
-          <div class="skill-card"><b>Ghost (Невидимость)</b><span style="color:var(--muted);font-size:13px;">Делает персонажа невидимым для противников.</span></div>
-          <div class="skill-card"><b>Flash (Скорость)</b><span style="color:var(--muted);font-size:13px;">Многократно ускоряет бег по карте.</span></div>
-          <div class="skill-card"><b>Aimbot (Аимбот)</b><span style="color:var(--muted);font-size:13px;">Автоматически наводит выстрелы в голову врага.</span></div>
-          <div class="skill-card"><b>Explosive Shot</b><span style="color:var(--muted);font-size:13px;">Разрывные пули с уроном по области.</span></div>
-          <div class="skill-card"><b>Fortnite (Стройка)</b><span style="color:var(--muted);font-size:13px;">Установка защитных стен прямо в бою.</span></div>
-          <div class="skill-card"><b>Teleporter (Телепорт)</b><span style="color:var(--muted);font-size:13px;">Мгновенный телепорт в точку прицела.</span></div>
-          <div class="skill-card"><b>Juggernaut</b><span style="color:var(--muted);font-size:13px;">Повышенное здоровье (250+ HP) и броня.</span></div>
+          <div class="skill-card"><b>Dash (Рывок)</b><span style="color:#9ca3af;font-size:13px;">Повторный прыжок в воздухе делает рывок вперёд.</span></div>
+          <div class="skill-card"><b>Wallhack / X-Ray (ВХ)</b><span style="color:#9ca3af;font-size:13px;">Подсвечивает врагов сквозь стены.</span></div>
+          <div class="skill-card"><b>Dracula (Вампиризм)</b><span style="color:#9ca3af;font-size:13px;">Восстанавливает HP за урон и убийства.</span></div>
+          <div class="skill-card"><b>Ghost (Невидимость)</b><span style="color:#9ca3af;font-size:13px;">Делает персонажа невидимым для врагов.</span></div>
+          <div class="skill-card"><b>Flash (Скорость)</b><span style="color:#9ca3af;font-size:13px;">Многократно ускоряет бег по карте.</span></div>
+          <div class="skill-card"><b>Aimbot (Аимбот)</b><span style="color:#9ca3af;font-size:13px;">Автоматически наводит пули в голову.</span></div>
+          <div class="skill-card"><b>Explosive Shot</b><span style="color:#9ca3af;font-size:13px;">Разрывные пули с уроном по области.</span></div>
+          <div class="skill-card"><b>Fortnite (Стройка)</b><span style="color:#9ca3af;font-size:13px;">Установка защитных стен в бою.</span></div>
         </div>
       </div>
 
       <div id="pane-privileges" class="tab-pane">
-        <h1 style="font-size: 24px; font-weight: 800;">Привилегии KIDJ PROJECT</h1>
-        <p style="color: var(--muted); font-size: 14px;">Нажми на карточку ниже, чтобы увидеть список прав и получить админку бесплатно.</p>
-
-        <div class="admin-priv-card" onclick="document.getElementById('adminModal').classList.add('open')">
-          <span class="badge-free">БЕСПЛАТНО</span>
-          <h2 style="font-size: 20px;">🛡️ Наборный администратор</h2>
-          <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Следи за порядком на сервере, проверяй читеров и помогай игрокам.</p>
-          <div style="font-size: 26px; font-weight: 900; color: var(--green); margin: 14px 0;">0 ₽ / Навсегда</div>
-          <div style="color: var(--gold); font-size: 13px; font-weight: 700;">👉 Нажми, чтобы открыть список функций и подать заявку</div>
+        <h1 style="font-size:24px;font-weight:800;">Привилегии KIDJ PROJECT</h1>
+        <p style="color:#9ca3af;font-size:14px;">Нажми на карточку ниже, чтобы увидеть функции админа и подать заявку.</p>
+        <div class="priv-card" onclick="document.getElementById('adminModal').classList.add('open')">
+          <span style="background:rgba(34,197,94,0.2);color:#22c55e;border:1px solid #22c55e;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;">БЕСПЛАТНО</span>
+          <h2 style="font-size:20px;margin-top:10px;">🛡️ Наборный администратор</h2>
+          <p style="color:#9ca3af;font-size:14px;margin-top:8px;">Следи за порядком на сервере, проверяй читеров и помогай игрокам.</p>
+          <div style="font-size:26px;font-weight:900;color:#22c55e;margin:14px 0;">0 ₽ / Навсегда</div>
+          <div style="color:#fbbf24;font-size:13px;font-weight:700;">👉 Нажми, чтобы открыть список функций и подать заявку</div>
         </div>
       </div>
 
       <div id="pane-donators" class="tab-pane">
-        <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 14px;">Топ донатеры проекта</h1>
-        <div class="box" style="padding: 0; overflow: hidden;">
+        <h1 style="font-size:24px;font-weight:800;margin-bottom:14px;">Топ донатеры проекта</h1>
+        <div class="box" style="padding:0;overflow:hidden;">
           <table>
             <thead><tr><th>Место</th><th>Никнейм</th><th>Роль</th></tr></thead>
             <tbody>
@@ -271,10 +182,10 @@
       </div>
 
       <div id="pane-rules" class="tab-pane">
-        <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 14px;">Правила проекта</h1>
-        <div class="box"><b style="color:var(--blue);">1.1</b> Запрещены любые читы, скрипты и стороннее ПО — <b>перманентный бан</b>.</div>
-        <div class="box"><b style="color:var(--blue);">1.2</b> Отказ от проверки на читы (<b>!check</b>) или выход с сервера во время проверки — <b>перманентный бан</b>.</div>
-        <div class="box"><b style="color:var(--blue);">1.3</b> Запрещены оскорбления родных, флуд и спам в микрофон — <b>мут / гаг / бан</b>.</div>
+        <h1 style="font-size:24px;font-weight:800;margin-bottom:14px;">Правила проекта</h1>
+        <div class="box"><b style="color:#3b82f6;">1.1</b> Запрещены любые читы и скрипты — <b>перманентный бан</b>.</div>
+        <div class="box"><b style="color:#3b82f6;">1.2</b> Отказ от проверки на читы (<b>!check</b>) — <b>перманентный бан</b>.</div>
+        <div class="box"><b style="color:#3b82f6;">1.3</b> Запрещены оскорбления родных, флуд и спам — <b>мут / гаг / бан</b>.</div>
       </div>
     </main>
   </div>
@@ -282,16 +193,16 @@
   <div class="modal" id="adminModal" onclick="this.classList.remove('open')">
     <div class="modal-inner" onclick="event.stopPropagation()">
       <button class="close-x" onclick="document.getElementById('adminModal').classList.remove('open')">&times;</button>
-      <span style="color:var(--green);font-size:12px;font-weight:800;">● БЕСПЛАТНАЯ ВЫДАЧА</span>
-      <h2 style="font-size: 21px; margin: 6px 0 12px;">Функции Наборного Администратора</h2>
-      <ul style="margin: 0 0 18px 18px; color: #d1d5db; font-size: 14px; line-height: 1.7;">
+      <span style="color:#22c55e;font-size:12px;font-weight:800;">● БЕСПЛАТНАЯ ВЫДАЧА</span>
+      <h2 style="font-size:21px;margin:6px 0 12px;">Функции Наборного Администратора</h2>
+      <ul style="margin:0 0 18px 18px;color:#d1d5db;font-size:14px;line-height:1.7;">
         <li>Вызов подозреваемых на проверку на читы (<b>!check</b>)</li>
         <li>Бан и кик нарушителей (<b>!ban</b> / <b>!kick</b>)</li>
         <li>Мут голосового и текстового чата (<b>!mute</b> / <b>!gag</b>)</li>
-        <li>Админ-меню (<b>!admin</b>): шлепок, убийство, перевод игрока, смена карты</li>
-        <li>Префикс <b>[ADMIN]</b> в чате и таблице счёта</li>
+        <li>Админ-меню (<b>!admin</b>): шлепок, убийство, смена карты</li>
+        <li>Префикс <b>[ADMIN]</b> в чате и TAB</li>
       </ul>
-      <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid var(--gold); padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 16px;">
+      <div style="background:rgba(245,158,11,0.12);border:1px solid #f59e0b;padding:12px;border-radius:10px;font-size:13px;margin-bottom:16px;">
         Админка выдаётся <b>бесплатно</b>! Чтобы получить её, напиши в Telegram: <b>@rxnone</b>
       </div>
       <a href="https://t.me" target="_blank" style="display:block;text-align:center;background:#229ED9;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:800;">Написать в Telegram @rxnone</a>
@@ -305,9 +216,6 @@
       document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
       if (el) el.classList.add('active');
     }
-    function connectServer() {
-      window.location.href = 'steam://connect/stallion-encoding.tun.ply.gg:13515';
-    }
     function copyIP() {
       navigator.clipboard.writeText('connect stallion-encoding.tun.ply.gg:13515');
       alert('Скопировано: connect stallion-encoding.tun.ply.gg:13515');
@@ -319,8 +227,7 @@
       });
     }
     setInterval(() => {
-      const n = Math.floor(Math.random() * 7) + 12;
-      document.getElementById('side-online').innerText = '● ' + n;
+      document.getElementById('side-online').innerText = '● ' + (Math.floor(Math.random() * 7) + 12);
     }, 5000);
   </script>
 </body>
