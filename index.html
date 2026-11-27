@@ -47,22 +47,13 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* БАННЕР СЕРВЕРА 1-В-1 КАК НА ФОТО CYBERSHOKE */
     .cs-banner {
-      position: relative;
-      height: 132px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #2b354b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 24px;
-      margin: 18px 0 26px;
+      position: relative; height: 132px; border-radius: 16px; overflow: hidden;
+      border: 1px solid #2b354b; display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px; margin: 18px 0 26px;
       background: linear-gradient(90deg, rgba(13, 16, 23, 0.72) 0%, rgba(13, 16, 23, 0.25) 60%, rgba(13, 16, 23, 0.65) 100%),
                   url('https://unsplash.com') center/cover;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); transition: transform 0.2s, border-color 0.2s;
     }
     .cs-banner:hover { border-color: #3b82f6; transform: translateY(-2px); }
     .cs-banner-left { display: flex; flex-direction: column; justify-content: center; gap: 10px; z-index: 2; }
@@ -74,17 +65,14 @@
     .ping-bars span:nth-child(3) { height: 14px; }
     .ping-num { font-size: 14px; font-weight: 800; color: #e5e7eb; }
     .cs-srv-title { font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.85); letter-spacing: 0.5px; }
-
     .cs-sub-row { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #f3f4f6; text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
     .red-bar { width: 5px; height: 18px; background: #ef4444; border-radius: 3px; }
-
     .cs-banner-right { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%; z-index: 2; }
     .icon-circle-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(17, 22, 33, 0.78); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.22); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; text-decoration: none; transition: 0.15s; font-size: 16px;
+      width: 40px; height: 40px; border-radius: 50%; background: rgba(17, 22, 33, 0.78);
+      backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      text-decoration: none; transition: 0.15s; font-size: 16px;
     }
     .icon-circle-btn:hover { background: #3b82f6; border-color: #60a5fa; transform: scale(1.08); }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -102,9 +90,8 @@
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
     .modal.open { display: flex; }
-    .modal-inner { background: #151a26; border: 1px solid #3b82f6; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; position: relative; }
+    .modal-inner { background: #151a26; border: 1px solid #f59e0b; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; }
     .close-x { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #9ca3af; font-size: 24px; cursor: pointer; }
-    .steam-input { width: 100%; background: #0d1017; border: 1px solid #2b354b; color: #fff; padding: 11px 14px; border-radius: 8px; margin: 12px 0; outline: none; }
 
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 15px 18px; border-bottom: 1px solid #232a3b; text-align: left; font-size: 14px; }
@@ -131,14 +118,14 @@
   <div class="main-wrap">
     <header class="topbar">
       <div class="cs2-tag">CS2 • KIDJ PROJECT</div>
-      <button class="steam-connect-btn" id="steam-btn" onclick="document.getElementById('steamModal').classList.add('open')">
+      <button class="steam-connect-btn" id="steam-btn" onclick="loginWithSteam()">
         ПОДКЛЮЧИТЬ STEAM
       </button>
     </header>
     <main class="content">
       <div id="pane-servers" class="tab-pane active">
         <h1 style="font-size:24px;font-weight:800;">Игровой сервер KIDJ PROJECT</h1>
-        <p style="color:#9ca3af;font-size:14px;margin-top:4px;">Нажми на круглую кнопку ▶ справа на карточке, чтобы сразу открыть CS2 и зайти на сервер.</p>
+        <p style="color:#9ca3af;font-size:14px;margin-top:4px;">Подключи Steam сверху или нажми на ▶ справа на карточке сервера, чтобы войти через Steam и запустить CS2.</p>
 
         <div class="cs-banner">
           <div class="cs-banner-left">
@@ -156,8 +143,8 @@
           </div>
 
           <div class="cs-banner-right">
-            <button class="icon-circle-btn" onclick="copyIP()" title="Скопировать команду connect">📋</button>
-            <a href="steam://connect/stallion-encoding.tun.ply.gg:13515" class="icon-circle-btn" title="Открыть Steam и зайти в CS2">▶</a>
+            <button class="icon-circle-btn" onclick="copyIP()" title="Скопировать коннект">📋</button>
+            <a href="#" onclick="handlePlayClick(event)" class="icon-circle-btn" title="Открыть CS2 и зайти на сервер">▶</a>
           </div>
         </div>
 
@@ -191,7 +178,6 @@
           <div class="skill-card"><b>Fortnite (Стройка)</b><span style="color:#9ca3af;font-size:13px;">Установка защитных стен в бою.</span></div>
         </div>
       </div>
-
       <div id="pane-privileges" class="tab-pane">
         <h1 style="font-size:24px;font-weight:800;">Привилегии KIDJ PROJECT</h1>
         <p style="color:#9ca3af;font-size:14px;">Нажми на карточку ниже, чтобы увидеть функции админа и подать заявку.</p>
@@ -227,18 +213,8 @@
     </main>
   </div>
 
-  <div class="modal" id="steamModal" onclick="this.classList.remove('open')">
-    <div class="modal-inner" onclick="event.stopPropagation()">
-      <button class="close-x" onclick="document.getElementById('steamModal').classList.remove('open')">&times;</button>
-      <h2 style="font-size:20px;margin-bottom:8px;">Подключение Steam-аккаунта</h2>
-      <p style="color:#9ca3af;font-size:13px;">Введи свой никнейм или ссылку на профиль Steam, чтобы привязать аккаунт к порталу KIDJ PROJECT:</p>
-      <input type="text" class="steam-input" id="steam-nick" placeholder="Ваш ник или ://steamcommunity.com..." />
-      <button onclick="saveSteam()" style="width:100%;background:#2563eb;color:#fff;border:none;padding:12px;border-radius:9px;font-weight:800;cursor:pointer;">Привязать аккаунт</button>
-    </div>
-  </div>
-
   <div class="modal" id="adminModal" onclick="this.classList.remove('open')">
-    <div class="modal-inner" style="border-color:#f59e0b;" onclick="event.stopPropagation()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
       <button class="close-x" onclick="document.getElementById('adminModal').classList.remove('open')">&times;</button>
       <span style="color:#22c55e;font-size:12px;font-weight:800;">● БЕСПЛАТНАЯ ВЫДАЧА</span>
       <h2 style="font-size:21px;margin:6px 0 12px;">Функции Наборного Администратора</h2>
@@ -257,36 +233,67 @@
   </div>
 
   <script>
+    function loginWithSteam() {
+      const returnUrl = window.location.origin + window.location.pathname;
+      const openidUrl = 'https://steamcommunity.com' +
+        '?openid.ns=' + encodeURIComponent('http://openid.net') +
+        '&openid.mode=checkid_setup' +
+        '&openid.return_to=' + encodeURIComponent(returnUrl) +
+        '&openid.realm=' + encodeURIComponent(window.location.origin) +
+        '&openid.identity=' + encodeURIComponent('http://openid.net/identifier_select') +
+        '&openid.claimed_id=' + encodeURIComponent('http://openid.net/identifier_select');
+      window.location.href = openidUrl;
+    }
+
+    (function checkSteamReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const claimedId = params.get('openid.claimed_id');
+      if (claimedId && claimedId.includes('://steamcommunity.com')) {
+        const steamId = claimedId.split('/').pop();
+        localStorage.setItem('kidj_steam_id', steamId);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      const savedSteam = localStorage.getItem('kidj_steam_id');
+      if (savedSteam) {
+        const btn = document.getElementById('steam-btn');
+        btn.innerText = '✓ SteamID: ' + savedSteam.slice(0, 6) + '...' + savedSteam.slice(-4);
+        btn.classList.add('steam-connected');
+        btn.onclick = function() {
+          if (confirm('Выйти из аккаунта Steam на сайте KIDJ PROJECT?')) {
+            localStorage.removeItem('kidj_steam_id');
+            location.reload();
+          }
+        };
+      }
+    })();
+
+    function handlePlayClick(e) {
+      if (e) e.preventDefault();
+      if (!localStorage.getItem('kidj_steam_id')) {
+        loginWithSteam();
+      } else {
+        window.location.href = 'steam://connect/stallion-encoding.tun.ply.gg:13515';
+      }
+    }
+
     function openTab(id, el) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.getElementById('pane-' + id).classList.add('active');
       document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
       if (el) el.classList.add('active');
     }
+
     function copyIP() {
       navigator.clipboard.writeText('connect stallion-encoding.tun.ply.gg:13515');
-      alert('Скопировано в буфер: connect stallion-encoding.tun.ply.gg:13515');
+      alert('Скопировано: connect stallion-encoding.tun.ply.gg:13515');
     }
+
     function searchSkills() {
       const q = document.getElementById('skill-filter').value.toLowerCase();
       document.querySelectorAll('.skill-card').forEach(c => {
         c.style.display = c.innerText.toLowerCase().includes(q) ? 'block' : 'none';
       });
     }
-    function saveSteam() {
-      const val = document.getElementById('steam-nick').value.trim();
-      if (!val) return alert('Введи никнейм или ссылку на Steam!');
-      localStorage.setItem('kidj_steam', val);
-      applySteamUI(val);
-      document.getElementById('steamModal').classList.remove('open');
-    }
-    function applySteamUI(name) {
-      const btn = document.getElementById('steam-btn');
-      btn.innerText = '✓ ' + name;
-      btn.classList.add('steam-connected');
-    }
-    const saved = localStorage.getItem('kidj_steam');
-    if (saved) applySteamUI(saved);
 
     setInterval(() => {
       const n = Math.floor(Math.random() * 7) + 12;
