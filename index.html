@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KIDJ PROJECT — Игровой портал CS2 | Серверы, Способности, Админка</title>
+  <title>KIDJ PROJECT — Игровой портал CS2 | Серверы, Способности, Привилегии</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; }
     body { background: #0d1017; color: #f3f4f6; min-height: 100vh; }
 
     .sidebar {
@@ -35,24 +35,59 @@
       padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
     }
     .cs2-tag { background: #1f2738; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 13px; }
-    .play-top { background: #2563eb; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+    .steam-connect-btn {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none;
+      padding: 9px 16px; border-radius: 8px; font-weight: 800; font-size: 13px;
+      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.15s;
+    }
+    .steam-connect-btn:hover { filter: brightness(1.1); }
+    .steam-connected { background: rgba(34,197,94,0.18); border: 1px solid #22c55e; color: #4ade80; }
 
-    .content { padding: 26px; }
+    .content { padding: 26px; max-width: 1100px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .modes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
-    .mode-card {
-      height: 270px; border-radius: 14px; overflow: hidden; position: relative;
-      border: 1px solid #232a3b; cursor: pointer; display: flex; flex-direction: column;
-      justify-content: flex-end; padding: 18px; text-align: center; background: #171c28;
-    }
-    .mode-card:hover { border-color: #3b82f6; transform: translateY(-3px); transition: 0.2s; }
-    .mode-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
-    .mode-info { position: relative; z-index: 2; }
-    .mode-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-    .mode-sub { font-size: 12px; color: #22c55e; font-weight: 700; margin-bottom: 10px; }
-    .mode-btn { background: #3b82f6; color: #fff; border: none; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; width: 100%; cursor: pointer; }
 
+    /* БАННЕР СЕРВЕРА 1-В-1 КАК НА ФОТО CYBERSHOKE */
+    .cs-banner {
+      position: relative;
+      height: 132px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2b354b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      margin: 18px 0 26px;
+      background: linear-gradient(90deg, rgba(13, 16, 23, 0.72) 0%, rgba(13, 16, 23, 0.25) 60%, rgba(13, 16, 23, 0.65) 100%),
+                  url('https://unsplash.com') center/cover;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cs-banner:hover { border-color: #3b82f6; transform: translateY(-2px); }
+    .cs-banner-left { display: flex; flex-direction: column; justify-content: center; gap: 10px; z-index: 2; }
+    .cs-title-row { display: flex; align-items: center; gap: 10px; }
+    .ping-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .ping-bars span { width: 3px; background: #22c55e; border-radius: 1px; }
+    .ping-bars span:nth-child(1) { height: 5px; }
+    .ping-bars span:nth-child(2) { height: 9px; }
+    .ping-bars span:nth-child(3) { height: 14px; }
+    .ping-num { font-size: 14px; font-weight: 800; color: #e5e7eb; }
+    .cs-srv-title { font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.85); letter-spacing: 0.5px; }
+
+    .cs-sub-row { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #f3f4f6; text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
+    .red-bar { width: 5px; height: 18px; background: #ef4444; border-radius: 3px; }
+
+    .cs-banner-right { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; height: 100%; z-index: 2; }
+    .icon-circle-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(17, 22, 33, 0.78); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; text-decoration: none; transition: 0.15s; font-size: 16px;
+    }
+    .icon-circle-btn:hover { background: #3b82f6; border-color: #60a5fa; transform: scale(1.08); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .box { background: #171c28; border: 1px solid #232a3b; border-radius: 14px; padding: 20px; margin-bottom: 14px; }
     .search-box { width: 100%; max-width: 400px; background: #171c28; border: 1px solid #232a3b; color: #fff; padding: 11px 14px; border-radius: 9px; margin: 14px 0 18px; outline: none; }
     .skills-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
@@ -65,13 +100,15 @@
     }
     .priv-card:hover { box-shadow: 0 8px 25px rgba(245,158,11,0.25); }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
     .modal.open { display: flex; }
-    .modal-inner { background: #151a26; border: 1px solid #f59e0b; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; }
+    .modal-inner { background: #151a26; border: 1px solid #3b82f6; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; position: relative; }
     .close-x { position: absolute; top: 12px; right: 16px; background: none; border: none; color: #9ca3af; font-size: 24px; cursor: pointer; }
+    .steam-input { width: 100%; background: #0d1017; border: 1px solid #2b354b; color: #fff; padding: 11px 14px; border-radius: 8px; margin: 12px 0; outline: none; }
 
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 14px; border-bottom: 1px solid #232a3b; text-align: left; font-size: 14px; }
+    th, td { padding: 15px 18px; border-bottom: 1px solid #232a3b; text-align: left; font-size: 14px; }
+    th { background: #1a202e; color: #9ca3af; }
   </style>
 </head>
 <body>
@@ -79,10 +116,10 @@
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-title">KIDJ <span>PROJECT</span></div>
-      <div class="online-pill" id="side-online">● 14</div>
+      <div class="online-pill" id="side-online">● 15</div>
     </div>
     <div class="menu-list">
-      <button class="menu-item active" onclick="openTab('servers', this)">🎮 Режимы и Серверы</button>
+      <button class="menu-item active" onclick="openTab('servers', this)">🎮 Серверы</button>
       <button class="menu-item" onclick="openTab('skills', this)">⚡ 170+ Способностей</button>
       <button class="menu-item gold" onclick="openTab('privileges', this)">👑 Привилегии (0 ₽)</button>
       <button class="menu-item" onclick="openTab('donators', this)">🏆 Топ донатеры</button>
@@ -93,49 +130,49 @@
 
   <div class="main-wrap">
     <header class="topbar">
-      <div class="cs2-tag">CS2 • Сервер онлайн 24/7</div>
-      <a href="steam://connect/stallion-encoding.tun.ply.gg:13515" class="play-top">▶ ПОДКЛЮЧИТЬСЯ В CS2</a>
+      <div class="cs2-tag">CS2 • KIDJ PROJECT</div>
+      <button class="steam-connect-btn" id="steam-btn" onclick="document.getElementById('steamModal').classList.add('open')">
+        ПОДКЛЮЧИТЬ STEAM
+      </button>
     </header>
     <main class="content">
       <div id="pane-servers" class="tab-pane active">
-        <h1 style="font-size:24px;font-weight:800;">Выберите режим игры</h1>
-        <p style="color:#9ca3af;font-size:14px;margin-top:4px;">IP: <b style="color:#fff;">stallion-encoding.tun.ply.gg:13515</b></p>
+        <h1 style="font-size:24px;font-weight:800;">Игровой сервер KIDJ PROJECT</h1>
+        <p style="color:#9ca3af;font-size:14px;margin-top:4px;">Нажми на круглую кнопку ▶ справа на карточке, чтобы сразу открыть CS2 и зайти на сервер.</p>
 
-        <div class="modes-grid">
-          <div class="mode-card" onclick="window.location.href='steam://connect/stallion-encoding.tun.ply.gg:13515'">
-            <img src="https://unsplash.com" alt="Superpowers">
-            <div class="mode-info">
-              <div class="mode-title">SUPERPOWERS 170+</div>
-              <div class="mode-sub">● 14 в игре • de_mirage</div>
-              <button class="mode-btn">▶ Играть сейчас</button>
+        <div class="cs-banner">
+          <div class="cs-banner-left">
+            <div class="cs-title-row">
+              <div class="ping-bars"><span></span><span></span><span></span></div>
+              <span class="ping-num">9</span>
+              <span class="cs-srv-title">#1 SUPERPOWERS 170+</span>
+            </div>
+            <div class="cs-sub-row">
+              <span class="red-bar"></span>
+              <span id="srv-players">15/24</span>
+              <span style="opacity:0.6;">|</span>
+              <span>de_mirage</span>
             </div>
           </div>
 
-          <div class="mode-card" onclick="openTab('skills')">
-            <img src="https://unsplash.com" alt="Skills">
-            <div class="mode-info">
-              <div class="mode-title">БАЗА СКИЛЛОВ</div>
-              <div class="mode-sub" style="color:#60a5fa;">170+ способностей</div>
-              <button class="mode-btn" style="background:#252e42;">Открыть список</button>
-            </div>
+          <div class="cs-banner-right">
+            <button class="icon-circle-btn" onclick="copyIP()" title="Скопировать команду connect">📋</button>
+            <a href="steam://connect/stallion-encoding.tun.ply.gg:13515" class="icon-circle-btn" title="Открыть Steam и зайти в CS2">▶</a>
           </div>
+        </div>
 
-          <div class="mode-card" onclick="openTab('privileges')">
-            <img src="https://unsplash.com" alt="Admin">
-            <div class="mode-info">
-              <div class="mode-title">НАБОР В АДМИНЫ</div>
-              <div class="mode-sub" style="color:#fbbf24;">Бесплатно • 0 ₽</div>
-              <button class="mode-btn" style="background:#d97706;">Подать заявку</button>
-            </div>
+        <div class="grid-3">
+          <div class="box">
+            <h3 style="margin-bottom:6px;">⚡ 170+ Суперспособностей</h3>
+            <p style="color:#9ca3af;font-size:14px;">Каждый раунд тебе выпадает случайный уникальный скилл: рывок, ВХ, вампиризм, невидимость и десятки других.</p>
           </div>
-
-          <div class="mode-card" onclick="copyIP()">
-            <img src="https://unsplash.com" alt="Skins">
-            <div class="mode-info">
-              <div class="mode-title">БЕСПЛАТНЫЕ !WS</div>
-              <div class="mode-sub">Ножи и перчатки</div>
-              <button class="mode-btn" style="background:#252e42;">Скопировать IP</button>
-            </div>
+          <div class="box">
+            <h3 style="margin-bottom:6px;">🔪 Бесплатные скины (!ws)</h3>
+            <p style="color:#9ca3af;font-size:14px;">Любые ножи (!knife), перчатки (!gloves), агенты (!agents) и раскраски оружия доступны всем сразу.</p>
+          </div>
+          <div class="box">
+            <h3 style="margin-bottom:6px;">🛡️ Активная модерация</h3>
+            <p style="color:#9ca3af;font-size:14px;">Быстрые проверки подозреваемых (!check) и честная игра без читеров.</p>
           </div>
         </div>
       </div>
@@ -171,11 +208,11 @@
         <h1 style="font-size:24px;font-weight:800;margin-bottom:14px;">Топ донатеры проекта</h1>
         <div class="box" style="padding:0;overflow:hidden;">
           <table>
-            <thead><tr><th>Место</th><th>Никнейм</th><th>Роль</th></tr></thead>
+            <thead><tr><th>Место</th><th>Никнейм</th><th>Роль</th><th>Сумма</th></tr></thead>
             <tbody>
-              <tr><td style="color:#fbbf24;font-weight:800;">#1</td><td><b>KIDJ</b></td><td>Создатель проекта</td></tr>
-              <tr><td style="color:#94a3b8;font-weight:800;">#2</td><td>Свободно</td><td>Спонсор</td></tr>
-              <tr><td style="color:#d97706;font-weight:800;">#3</td><td>Свободно</td><td>Меценат</td></tr>
+              <tr><td style="color:#fbbf24;font-weight:800;">#1</td><td><b>KIDJ</b></td><td>Создатель проекта</td><td>Основатель</td></tr>
+              <tr><td style="color:#94a3b8;font-weight:800;">#2</td><td><b>Mikuu</b></td><td>Топ спонсор</td><td style="color:#22c55e;font-weight:700;">400 руб</td></tr>
+              <tr><td style="color:#d97706;font-weight:800;">#3</td><td><b>Передозный Ghoul</b></td><td>Меценат</td><td style="color:#22c55e;font-weight:700;">259 руб</td></tr>
             </tbody>
           </table>
         </div>
@@ -190,8 +227,18 @@
     </main>
   </div>
 
-  <div class="modal" id="adminModal" onclick="this.classList.remove('open')">
+  <div class="modal" id="steamModal" onclick="this.classList.remove('open')">
     <div class="modal-inner" onclick="event.stopPropagation()">
+      <button class="close-x" onclick="document.getElementById('steamModal').classList.remove('open')">&times;</button>
+      <h2 style="font-size:20px;margin-bottom:8px;">Подключение Steam-аккаунта</h2>
+      <p style="color:#9ca3af;font-size:13px;">Введи свой никнейм или ссылку на профиль Steam, чтобы привязать аккаунт к порталу KIDJ PROJECT:</p>
+      <input type="text" class="steam-input" id="steam-nick" placeholder="Ваш ник или ://steamcommunity.com..." />
+      <button onclick="saveSteam()" style="width:100%;background:#2563eb;color:#fff;border:none;padding:12px;border-radius:9px;font-weight:800;cursor:pointer;">Привязать аккаунт</button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal" onclick="this.classList.remove('open')">
+    <div class="modal-inner" style="border-color:#f59e0b;" onclick="event.stopPropagation()">
       <button class="close-x" onclick="document.getElementById('adminModal').classList.remove('open')">&times;</button>
       <span style="color:#22c55e;font-size:12px;font-weight:800;">● БЕСПЛАТНАЯ ВЫДАЧА</span>
       <h2 style="font-size:21px;margin:6px 0 12px;">Функции Наборного Администратора</h2>
@@ -218,7 +265,7 @@
     }
     function copyIP() {
       navigator.clipboard.writeText('connect stallion-encoding.tun.ply.gg:13515');
-      alert('Скопировано: connect stallion-encoding.tun.ply.gg:13515');
+      alert('Скопировано в буфер: connect stallion-encoding.tun.ply.gg:13515');
     }
     function searchSkills() {
       const q = document.getElementById('skill-filter').value.toLowerCase();
@@ -226,8 +273,25 @@
         c.style.display = c.innerText.toLowerCase().includes(q) ? 'block' : 'none';
       });
     }
+    function saveSteam() {
+      const val = document.getElementById('steam-nick').value.trim();
+      if (!val) return alert('Введи никнейм или ссылку на Steam!');
+      localStorage.setItem('kidj_steam', val);
+      applySteamUI(val);
+      document.getElementById('steamModal').classList.remove('open');
+    }
+    function applySteamUI(name) {
+      const btn = document.getElementById('steam-btn');
+      btn.innerText = '✓ ' + name;
+      btn.classList.add('steam-connected');
+    }
+    const saved = localStorage.getItem('kidj_steam');
+    if (saved) applySteamUI(saved);
+
     setInterval(() => {
-      document.getElementById('side-online').innerText = '● ' + (Math.floor(Math.random() * 7) + 12);
+      const n = Math.floor(Math.random() * 7) + 12;
+      document.getElementById('side-online').innerText = '● ' + n;
+      document.getElementById('srv-players').innerText = n + '/24';
     }, 5000);
   </script>
 </body>
